@@ -50,4 +50,4 @@ npx skills add tetradice/animals --skill animals-en -g -a claude-code -a codex
 
 スキル名で課題解決モードを始めると、同じセッションでは別の課題にも引き継がれます。終えるときは「課題解決モードを解除して」と伝えてください。サブエージェントへの分担ができるかは利用環境によって異なります。
 
-[日本語版の使い方](animals-ja/README.md) ・ [英語版の使い方](animals-en/README.md) ・ [公式ドキュメント](https://docs.inazumaapps.info/animals/ja/) ・ [会議レポートの例](https://docs.inazumaapps.info/animals/ja/samples/meeting-report.html) ・ [変更履歴](CHANGELOG.md) ・ [CC0 1.0 Universal](LICENSE)
+[日本語版の使い方](animals-ja/README.md) ・ [英語版の使い方](animals-en/README.md) ・ [公式ドキュメント](https://docs.inazumaapps.info/animals/ja/) ・ [会議レポートの例](https://docs.inazumaapps.info/animals/ja/samples/meeting-report.html) ・ [変更履歴](CHANGELOG.md) ・ [MITライセンス](LICENSE)

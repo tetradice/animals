@@ -50,4 +50,4 @@ In a new session, send `$animals-en` in Codex or `/animals-en` in Claude Code. W
 
 When you start problem-solving mode by skill name, it stays active in that session until you say “turn off problem-solving mode”. Delegation depends on the host's support for subagents.
 
-[English guide](animals-en/README.md) · [Japanese guide](animals-ja/README.md) · [Sample meeting report in Japanese](https://docs.inazumaapps.info/animals/ja/samples/meeting-report.html) · [Changelog](CHANGELOG.md) · [CC0 1.0 Universal](LICENSE)
+[English guide](animals-en/README.md) · [Japanese guide](animals-ja/README.md) · [Sample meeting report in Japanese](https://docs.inazumaapps.info/animals/ja/samples/meeting-report.html) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)

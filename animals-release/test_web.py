@@ -18,6 +18,22 @@ class ReleaseTest(unittest.TestCase):
             text = (build_web.ROOT / name).read_text(encoding="utf-8")
             self.assertEqual(re.search(r"^## (\S+)", text, re.M)[1], version, name)
 
+    def test_license_in_all_packages(self):
+        license_text = (build_web.ROOT / "LICENSE").read_bytes()
+        self.assertTrue(license_text.startswith(b"MIT License"))
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            for skill in ("animals-ja", "animals-en"):
+                for service, path in [
+                    ("claude", f"{skill}/LICENSE"),
+                    ("chatgpt", f"skills/{skill}/LICENSE"),
+                    ("gemini", "LICENSE.txt"),
+                ]:
+                    with self.subTest(skill=skill, service=service):
+                        build_web.build(dest, skill, service)
+                        with ZipFile(dest / f"{skill}-{service}.zip") as archive:
+                            self.assertEqual(archive.read(path), license_text)
+
     def test_packages_and_links(self):
         with TemporaryDirectory() as tmp:
             dest = Path(tmp)

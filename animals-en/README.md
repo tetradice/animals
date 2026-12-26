@@ -255,7 +255,7 @@ Logs live outside the skill and project repository because they may contain priv
 ## Files
 
 - `SKILL.md`: entry point, rules, and routing table.
-- `README.md`, `CHANGELOG.md`, `LICENSE`: usage, history, and CC0 license.
+- `README.md`, `CHANGELOG.md`, `LICENSE`: usage, history, and the MIT License.
 - `personas/COMMON.md`, `personas/<id>.md`: shared rules and standard definitions.
 - `references/persona-format.md` and `references/persona-management.md` cover definitions and management.
 - `references/collaboration.md` covers shared subagent rules. `references/cooperation.md` and `references/meeting.md` describe problem solving and meetings.
@@ -275,4 +275,4 @@ Data is not migrated automatically. To reuse custom definitions, copy project/us
 
 ## License
 
-[CC0 1.0 Universal](LICENSE), a public-domain dedication. To the extent legally possible, copyright is waived; use, modification, and redistribution require no permission or attribution.
+This skill is available under the [MIT License](LICENSE). Include the copyright and permission notices in all copies or substantial portions of the software.
