@@ -1,0 +1,24 @@
+{
+  "topic": "",
+  "started_at": "",
+  "mode": "",
+  "participants": [
+    {
+      "id": "",
+      "name": "",
+      "emoji": "",
+      "color": "",
+      "summary": "",
+      "tone": "",
+      "scope": "",
+      "path": ""
+    }
+  ],
+  "tokens": null,
+  "conclusion": "",
+  "stances": {},
+  "agreements": [],
+  "disagreements": [],
+  "open_issues": [],
+  "issues": []
+}

@@ -1,0 +1,72 @@
+{
+  "source": "人工ログから生成した期待値。出力形式の互換性を確認するために使う。",
+  "messages": [
+    {
+      "from": "unknown",
+      "to": "moderator",
+      "round": 0,
+      "kind": "",
+      "reply_to": "",
+      "summary": "不明な参加者の発言",
+      "fallback": false,
+      "recorded_by": "",
+      "body": "未登録の発言者にも警告を表示する。",
+      "sent_at": 1795878000.0,
+      "file": "04-unknown.md"
+    },
+    {
+      "from": "rabbit",
+      "to": "all",
+      "round": 1,
+      "kind": "質問",
+      "reply_to": "",
+      "summary": "移行する場合の互換性を確認しよう。",
+      "fallback": false,
+      "recorded_by": "",
+      "body": "<script>alert(\"test\")</script> & '引用' 🐰\n既存の定義と会議ログは読み込めますか。",
+      "sent_at": 1795878000.000001,
+      "file": "01-question.md"
+    },
+    {
+      "from": "snake🐍",
+      "to": "rabbit",
+      "round": 1,
+      "kind": "回答",
+      "reply_to": "01-question.md",
+      "summary": "移行前の出力を比較しよう。",
+      "fallback": false,
+      "recorded_by": "",
+      "body": "日時を同じ瞬間として解釈し、返信先の拡張子を補完する。",
+      "sent_at": 1795878000.000002,
+      "file": "02-answer.md"
+    },
+    {
+      "from": "moderator",
+      "to": "snake🐍",
+      "round": 2,
+      "kind": "回答",
+      "reply_to": "missing",
+      "summary": "原文から表示する要約には <HTML> & \"引用\" と絵文字 🐰 を含める。",
+      "fallback": true,
+      "recorded_by": "moderator",
+      "body": "原文から表示する要約には <HTML> & \"引用\" と絵文字 🐰 を含める。",
+      "sent_at": 1795881600.0,
+      "file": "03-moderator.md"
+    }
+  ],
+  "notices": [
+    "03-moderator.md に要約がないため、原文の先頭を表示しています（口調加工なし）。",
+    "04-unknown.md の発言者 unknown は参加者に含まれていません。",
+    "05-invalid.md の形式を解析できないため、表示していません。",
+    "03-moderator.md の返信先 missing が見つかりません。"
+  ],
+  "stats": {
+    "participants": 3,
+    "rounds": 2,
+    "messages": 4
+  },
+  "report_sha256": "37bf88ac69704cc698a890e48c8f6bcc09cfd0b55439426b46712c4af802937e",
+  "slug": "🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰",
+  "summary": "🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰…",
+  "color": "hsl(1, 55%, 50%)"
+}

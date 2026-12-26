@@ -1,0 +1,20 @@
+{
+  "topic": "Migration to Node.js <verification> & \"meeting\" 🐰",
+  "started_at": "2026-11-29T01:23:45+09:00",
+  "mode": "direct",
+  "participants": [
+    {"id": "rabbit", "name": "Rabbit", "emoji": "🐰", "color": "#abcdef", "summary": "Speed & rationality"},
+    {"id": "snake🐍", "name": "Snake", "emoji": "🐍", "color": "invalid", "summary": "Safety"},
+    {"id": "silent", "name": "Cat", "emoji": "🐱"}
+  ],
+  "tokens": 12345,
+  "conclusion": "Preserve existing data <decision>",
+  "stances": {
+    "rabbit": "Let's verify compatibility before moving <verification> & 🐰\n- Keep **existing logs** readable",
+    "snake🐍": "Compare the output before migrating."
+  },
+  "agreements": ["Remove the Python requirement", "Preserve Unicode and emoji 🐰"],
+  "disagreements": [],
+  "open_issues": ["Timestamp & reply compatibility"],
+  "issues": ["Verification with synthetic data"]
+}

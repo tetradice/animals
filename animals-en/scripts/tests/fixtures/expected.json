@@ -1,0 +1,72 @@
+{
+  "source": "Expected results from synthetic logs for output compatibility checks.",
+  "messages": [
+    {
+      "from": "unknown",
+      "to": "moderator",
+      "round": 0,
+      "kind": "",
+      "reply_to": "",
+      "summary": "Message from an unknown participant",
+      "fallback": false,
+      "recorded_by": "",
+      "body": "Warn about unregistered speakers too.",
+      "sent_at": 1795878000.0,
+      "file": "04-unknown.md"
+    },
+    {
+      "from": "rabbit",
+      "to": "all",
+      "round": 1,
+      "kind": "question",
+      "reply_to": "",
+      "summary": "Let us check migration compatibility.",
+      "fallback": false,
+      "recorded_by": "",
+      "body": "<script>alert(\"test\")</script> & 'quote' 🐰\nCan we read existing definitions and meeting logs?",
+      "sent_at": 1795878000.000001,
+      "file": "01-question.md"
+    },
+    {
+      "from": "snake🐍",
+      "to": "rabbit",
+      "round": 1,
+      "kind": "answer",
+      "reply_to": "01-question.md",
+      "summary": "Let us compare the output before migration.",
+      "fallback": false,
+      "recorded_by": "",
+      "body": "Interpret timestamps as the same instant and complete the reply extension.",
+      "sent_at": 1795878000.000002,
+      "file": "02-answer.md"
+    },
+    {
+      "from": "moderator",
+      "to": "snake🐍",
+      "round": 2,
+      "kind": "answer",
+      "reply_to": "missing",
+      "summary": "The fallback summary includes <HTML> & \"quote\" and emoji 🐰.",
+      "fallback": true,
+      "recorded_by": "moderator",
+      "body": "The fallback summary includes <HTML> & \"quote\" and emoji 🐰.",
+      "sent_at": 1795881600.0,
+      "file": "03-moderator.md"
+    }
+  ],
+  "notices": [
+    "03-moderator.md: no summary; showing the start of the original without tone adjustment.",
+    "04-unknown.md: speaker unknown is not a participant.",
+    "05-invalid.md: could not parse the format; omitted from display.",
+    "03-moderator.md: reply target missing not found."
+  ],
+  "stats": {
+    "participants": 3,
+    "rounds": 2,
+    "messages": 4
+  },
+  "report_sha256": "20687b18b414ee716eb8f68ee3bc4fe1feacf11e75364c161033ddb40d953faa",
+  "slug": "🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰",
+  "summary": "🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰🐰…",
+  "color": "hsl(1, 55%, 50%)"
+}

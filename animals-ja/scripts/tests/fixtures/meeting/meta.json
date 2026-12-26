@@ -1,0 +1,20 @@
+{
+  "topic": "Node.jsへの移行 <検証> & \"会議\" 🐰",
+  "started_at": "2026-11-29T01:23:45+09:00",
+  "mode": "direct",
+  "participants": [
+    {"id": "rabbit", "name": "ウサギ", "emoji": "🐰", "color": "#abcdef", "summary": "速度 & 合理性"},
+    {"id": "snake🐍", "name": "ヘビ", "emoji": "🐍", "color": "invalid", "summary": "安全性"},
+    {"id": "silent", "name": "ネコ", "emoji": "🐱"}
+  ],
+  "tokens": 12345,
+  "conclusion": "既存データを引き継ぐ <決定>",
+  "stances": {
+    "rabbit": "互換性を確かめてから移そう <検証> & 🐰\n- **既存ログ**も読めるようにしよう",
+    "snake🐍": "移行前の出力と比べてからにしましょう。"
+  },
+  "agreements": ["Pythonを不要にする", "日本語と絵文字 🐰 を維持"],
+  "disagreements": [],
+  "open_issues": ["時刻 & 返信先の互換性"],
+  "issues": ["人工データによる検証"]
+}
