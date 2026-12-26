@@ -2,9 +2,13 @@
 
 [English](README.md) · 日本語
 
-得意分野の違う10体の動物に、調査やレビュー、実装を頼める Agent Skill です。例えば、ウサギが予約フォームを試作し、ネコが初めて使う人の目線で操作を確認し、リスがテストを担当します。
+動物10体に、調査や実装、レビューを頼める Agent Skill です。例えば「閲覧専用の共有リンクを作って、ヘビとネコにレビューを頼んで」と伝えると、ヘビはデータの公開範囲を、ネコはリンクを開く人の使いやすさを確認します。
 
-## インストール
+![共有リンクの実装後、ヘビとネコが並行してレビューを開始した画面](docs/images/parallel-start.png)
+
+[10体の得意分野](animals-ja/README.md#標準ペルソナ) ・ [レビュー結果の例](https://docs.inazumaapps.info/animals/ja/usage/work#parallel)
+
+## Codex・Claude Code で使う
 
 Claude Code と Codex では、使いたい言語を1つ選び、Node.js 22.20 以降の環境で対応するコマンドを実行します。
 
@@ -22,7 +26,17 @@ npx skills add tetradice/animals --skill animals-en -g -a claude-code -a codex
 
 片方のツールだけで使う場合は、使わない方の `-a` とツール名を省きます。Node.js がなくても[手動で導入](animals-ja/README.md#導入)すれば3つのモードが使えます。会議の HTML レポートを作るには Node.js が必要です。
 
-ChatGPT・Claude（Cowork を含む）・Gemini には、各サービス専用の ZIP を登録します。[日本語版の登録手順](animals-ja/WEB.md)・[英語版の登録手順](animals-en/WEB.md)・[ソースから ZIP を作る手順](animals-release/WEB.md)を参照してください。
+## ブラウザーで使う
+
+サービスと言語に合う ZIP を1つ選び、展開せずに登録します。初回リリースの公開後にダウンロードできます。
+
+| サービス | 日本語版 | 英語版 |
+| --- | --- | --- |
+| ChatGPT | [animals-ja-chatgpt.zip](https://github.com/tetradice/animals/releases/latest/download/animals-ja-chatgpt.zip) | [animals-en-chatgpt.zip](https://github.com/tetradice/animals/releases/latest/download/animals-en-chatgpt.zip) |
+| Claude / Cowork | [animals-ja-claude.zip](https://github.com/tetradice/animals/releases/latest/download/animals-ja-claude.zip) | [animals-en-claude.zip](https://github.com/tetradice/animals/releases/latest/download/animals-en-claude.zip) |
+| Gemini | [animals-ja-gemini.zip](https://github.com/tetradice/animals/releases/latest/download/animals-ja-gemini.zip) | [animals-en-gemini.zip](https://github.com/tetradice/animals/releases/latest/download/animals-en-gemini.zip) |
+
+[日本語版の登録・更新手順](animals-ja/WEB.md) ・ [英語版の登録・更新手順](animals-en/WEB.md) ・ [ソースから ZIP を作る](animals-release/WEB.md)
 
 ## 最初の依頼
 

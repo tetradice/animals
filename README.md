@@ -2,9 +2,13 @@
 
 English · [日本語](README.ja.md)
 
-Give a task to a team of ten animal personas, invite a few to a meeting, or ask one for advice. For example, Rabbit can build a prototype, Cat can check whether the controls make sense to a first-time user, and Squirrel can test the result.
+Give a task to a team of ten animal personas. Ask for a read-only sharing link, then have Snake check which data it exposes and Cat review the experience of opening it.
 
-## Install
+![A Japanese session showing Snake and Cat starting independent reviews of a sharing link](docs/images/parallel-start.png)
+
+[Meet the ten animals](animals-en/README.md#standard-personas) · [See the review results in Japanese](https://docs.inazumaapps.info/animals/ja/usage/work#parallel)
+
+## Install in Codex or Claude Code
 
 For Claude Code and Codex, choose one skill. With Node.js 22.20 or later, run the command for your preferred language.
 
@@ -22,7 +26,17 @@ npx skills add tetradice/animals --skill animals-ja -g -a claude-code -a codex
 
 For just one tool, omit the other tool's `-a` flag and name. You can also [install manually](animals-en/README.md#installation) and use all three modes without Node.js. HTML meeting reports require Node.js.
 
-For ChatGPT, Claude (including Cowork), and Gemini, see the Web setup instructions in [English](animals-en/WEB.md) or [Japanese](animals-ja/WEB.md). The [packaging guide](animals-release/WEB.md) explains how to build the ZIPs from this checkout.
+## Use in a browser
+
+Choose one ZIP and upload it without extracting it. Downloads become available with the first release.
+
+| Service | English | Japanese |
+| --- | --- | --- |
+| ChatGPT | [animals-en-chatgpt.zip](https://github.com/tetradice/animals/releases/latest/download/animals-en-chatgpt.zip) | [animals-ja-chatgpt.zip](https://github.com/tetradice/animals/releases/latest/download/animals-ja-chatgpt.zip) |
+| Claude / Cowork | [animals-en-claude.zip](https://github.com/tetradice/animals/releases/latest/download/animals-en-claude.zip) | [animals-ja-claude.zip](https://github.com/tetradice/animals/releases/latest/download/animals-ja-claude.zip) |
+| Gemini | [animals-en-gemini.zip](https://github.com/tetradice/animals/releases/latest/download/animals-en-gemini.zip) | [animals-ja-gemini.zip](https://github.com/tetradice/animals/releases/latest/download/animals-ja-gemini.zip) |
+
+[English setup and updates](animals-en/WEB.md) · [Japanese setup and updates](animals-ja/WEB.md) · [Build from source](animals-release/WEB.md)
 
 ## Try it
 

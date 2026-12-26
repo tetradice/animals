@@ -1,6 +1,8 @@
 # animals-ja
 
-Claude Web・Cowork、ChatGPT Web、Gemini Web で使う場合は [Web 版の登録・更新・動作確認](WEB.md) を参照してください。
+Web 版の ZIP を選び、展開せずに[登録](WEB.md)します。
+
+[ChatGPT](https://github.com/tetradice/animals/releases/latest/download/animals-ja-chatgpt.zip) · [Claude / Cowork](https://github.com/tetradice/animals/releases/latest/download/animals-ja-claude.zip) · [Gemini](https://github.com/tetradice/animals/releases/latest/download/animals-ja-gemini.zip)
 
 **「動物たち、どのログイン方法がいい？」「この画面を作って」など、相談から実装まで気軽に頼めます。**
 

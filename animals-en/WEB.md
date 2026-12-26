@@ -4,7 +4,7 @@ Register the English ZIP once without extracting it. No local development tools 
 
 ## Gemini Web
 
-1. In [Gemini](https://gemini.google.com/), open Skills → Create → upload icon. Choose `animals-en-gemini.zip` without extracting it. Select Upload, review the skill and click Create.
+1. In [Gemini](https://gemini.google.com/), open Skills → Create → upload icon. Choose [`animals-en-gemini.zip`](https://github.com/tetradice/animals/releases/latest/download/animals-en-gemini.zip) without extracting it. Select Upload, review the skill and click Create.
 2. In a new chat type `/` (or `@` on updated screens) and select `animals-en`. With automatic matching enabled, you can also say “Animals, help me plan bread reservations.”
 3. For [updates](https://support.google.com/gemini/answer/17094296?co=GENIE.Platform%3DDesktop&hl=en), re-upload the full ZIP with its references. Disable the old copy if a new one appears.
 
@@ -20,8 +20,8 @@ If selection or prior instructions are lost, reselect and start with `animals-en
 
 ## Claude and ChatGPT
 
-- **[Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** — enable code execution and file creation. Use Plugins → Add → Upload plugin to upload and enable `animals-en-claude.zip`. Older UI versions use Customize → Skills → + → Create skill → Upload a skill. Use the same ZIP for chat and [Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile). Without a picker, ask “Use animals-en to show the menu.”
-- **[ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)** — open Plugins → Add ZIP file and choose `animals-en-chatgpt.zip`. Click Install plugin if prompted. In a new chat type `@` and select `animals-en`.
+- **[Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** — enable code execution and file creation. Use Plugins → Add → Upload plugin to upload and enable [`animals-en-claude.zip`](https://github.com/tetradice/animals/releases/latest/download/animals-en-claude.zip). Older UI versions use Customize → Skills → + → Create skill → Upload a skill. Use the same ZIP for chat and [Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile). Without a picker, ask “Use animals-en to show the menu.”
+- **[ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)** — open Plugins → Add ZIP file and choose [`animals-en-chatgpt.zip`](https://github.com/tetradice/animals/releases/latest/download/animals-en-chatgpt.zip). Click Install plugin if prompted. In a new chat type `@` and select `animals-en`.
 - **Updates** — save any custom definitions first and upload the new ZIP. ChatGPT copies do not update automatically. Use Upload new version when offered. If you import another copy, disable the old one and select the new one.
 
 ## Checks in a new chat

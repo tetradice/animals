@@ -1,6 +1,8 @@
 # animals-en
 
-For Claude Web, Cowork, ChatGPT Web and Gemini Web, see [Web installation, updates and checks](WEB.md).
+Choose a Web ZIP and [install it](WEB.md) without extracting it.
+
+[ChatGPT](https://github.com/tetradice/animals/releases/latest/download/animals-en-chatgpt.zip) · [Claude / Cowork](https://github.com/tetradice/animals/releases/latest/download/animals-en-claude.zip) · [Gemini](https://github.com/tetradice/animals/releases/latest/download/animals-en-gemini.zip)
 
 **Ask "Animals, which login method should we use?" or "Build this screen."**
 
@@ -10,13 +12,13 @@ animals-en is an Agent Skill for Codex and Claude Code. Each animal is an AI per
 
 ## Getting started
 
-With Node.js 22.20 or later, you can install `animals-en` for all projects in both Claude Code and Codex from a release of [tetradice/animals](https://github.com/tetradice/animals) that includes the English skill. For just one tool, omit the other tool's `-a` option and name.
+With Node.js 22.20 or later, you can install `animals-en` for all projects in both Claude Code and Codex from [tetradice/animals](https://github.com/tetradice/animals). For just one tool, omit the other tool's `-a` option and name.
 
 ```shell
 npx skills add tetradice/animals --skill animals-en -g -a claude-code -a codex
 ```
 
-Without Node.js or if the release lacks `animals-en`, use the [manual installation steps](#installation) with a checkout containing this folder.
+Without Node.js, use the [manual installation steps](#installation) with a checkout containing this folder.
 
 In a new session, send `/animals-en` in Claude Code or `$animals-en` in Codex to see the menu, examples, and list of animals.
 

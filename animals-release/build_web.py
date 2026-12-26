@@ -11,6 +11,7 @@ import gemini
 
 # ローカルの追加定義やテスト用ログを収録しないよう、配布対象を列挙する。
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 PUBLISHER = "tetradice"
 PERSONAS = "fukurou hebi karasu kitsune kujaku lion neko oowashi risu usagi".split()
 REFERENCES = "claude-code codex collaboration cooperation meeting persona-format persona-management web".split()
@@ -47,7 +48,7 @@ def build(output, skill, service):
                        "Ask animal personas for advice, problem solving and discussion.")
         manifest = {
             "name": skill,
-            "version": "0.1.1",
+            "version": VERSION,
             "author": {"name": PUBLISHER},
             "description": description,
             "skills": "./skills/",
@@ -147,7 +148,7 @@ def verify_plugin(root, manifest, skill):
             raise ValueError(key)
 
     # この配布物は外部連携を含まないスキル専用プラグイン。
-    if not re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]):
+    if manifest["version"] != VERSION or not re.fullmatch(r"\d+\.\d+\.\d+", VERSION):
         raise ValueError("version")
     if interface["category"] != "Productivity" or interface["capabilities"] != []:
         raise ValueError("interface.category / capabilities")

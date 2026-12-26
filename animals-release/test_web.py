@@ -1,11 +1,47 @@
 """Gemini 用 ZIP の配布内容と、不正な ZIP の検出を確認する。"""
 
+import json
+import re
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import build_web
+
+
+class ReleaseTest(unittest.TestCase):
+    def test_versions(self):
+        version = build_web.VERSION
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+        for name in ["CHANGELOG.md", "animals-ja/CHANGELOG.md", "animals-en/CHANGELOG.md"]:
+            text = (build_web.ROOT / name).read_text(encoding="utf-8")
+            self.assertEqual(re.search(r"^## (\S+)", text, re.M)[1], version, name)
+
+    def test_packages_and_links(self):
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            for skill in ("animals-ja", "animals-en"):
+                for service in ("claude", "chatgpt", "gemini"):
+                    build_web.build(dest, skill, service)
+                with ZipFile(dest / f"{skill}-chatgpt.zip") as archive:
+                    plugin = json.loads(archive.read(".codex-plugin/plugin.json"))
+                    self.assertEqual(plugin["version"], build_web.VERSION)
+                    plugin["version"] = "0.0.0" if build_web.VERSION != "0.0.0" else "0.0.1"
+                    with self.assertRaisesRegex(ValueError, "version"):
+                        build_web.verify_plugin(dest, plugin, skill)
+            expected = {p.name for p in dest.glob("*.zip")}
+            self.assertEqual(len(expected), 6)
+            for prefix in ("", "animals-ja/", "animals-en/"):
+                names = ["README.md", "WEB.md" if prefix else "README.ja.md"]
+                for name in names:
+                    path = build_web.ROOT / prefix / name
+                    text = path.read_text(encoding="utf-8")
+                    urls = re.findall(
+                        r"https://github\.com/tetradice/animals/releases/latest/download/([\w.-]+\.zip)",
+                        text,
+                    )
+                    self.assertCountEqual(urls, [f for f in expected if f.startswith(prefix.rstrip("/"))], path)
 
 
 class GeminiArchiveTest(unittest.TestCase):

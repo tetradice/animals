@@ -4,7 +4,7 @@
 
 ## Gemini Web
 
-1. [Gemini](https://gemini.google.com/) の「スキル」→「作成」→アップロードアイコンで `animals-ja-gemini.zip` を展開せず選びます。「アップロード」後に内容を確認し、「作成」を押します。
+1. [Gemini](https://gemini.google.com/) の「スキル」→「作成」→アップロードアイコンで [`animals-ja-gemini.zip`](https://github.com/tetradice/animals/releases/latest/download/animals-ja-gemini.zip) を展開せず選びます。「アップロード」後に内容を確認し、「作成」を押します。
 2. 新しいチャットで `/`（画面によっては `@`）を入力して `animals-ja` を選びます。自動適用が有効なら「動物たち、パンの取り置き方法を考えて」でも呼び出せます。
 3. [更新時](https://support.google.com/gemini/answer/17094296?co=GENIE.Platform%3DDesktop&hl=ja)は参照ファイルを含む新版 ZIP 全体を再アップロードします。別のコピーになった場合は旧版を無効にします。
 
@@ -20,8 +20,8 @@
 
 ## Claude と ChatGPT
 
-- **[Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** ではコード実行とファイル作成を有効にし、Plugins → Add → Upload plugin で `animals-ja-claude.zip` を登録し、有効にします。旧画面は Customize → Skills → ＋ → Create skill → Upload a skill です。通常チャットと [Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) で同じ ZIP を使います。選択欄がない場合は「animals-ja を使ってメニューを表示して」などと依頼します。
-- **[ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)** では Plugins → Add ZIP file で `animals-ja-chatgpt.zip` を選びます。Install plugin が表示されたら押します。新しいチャットで `@` を入力し、候補の `animals-ja` を選択します。
+- **[Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** ではコード実行とファイル作成を有効にし、Plugins → Add → Upload plugin で [`animals-ja-claude.zip`](https://github.com/tetradice/animals/releases/latest/download/animals-ja-claude.zip) を登録し、有効にします。旧画面は Customize → Skills → ＋ → Create skill → Upload a skill です。通常チャットと [Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) で同じ ZIP を使います。選択欄がない場合は「animals-ja を使ってメニューを表示して」などと依頼します。
+- **[ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)** では Plugins → Add ZIP file で [`animals-ja-chatgpt.zip`](https://github.com/tetradice/animals/releases/latest/download/animals-ja-chatgpt.zip) を選びます。Install plugin が表示されたら押します。新しいチャットで `@` を入力し、候補の `animals-ja` を選択します。
 - **更新**は変更した定義などを先に手元に保存し、新しい ZIP を登録します。ChatGPT のコピーは自動更新されません。Upload new version が使える場合はそこから更新し、再登録した場合は旧版を無効にして新版を選びます。
 
 ## 新しいチャットでの確認
