@@ -55,8 +55,8 @@ test('標準10体を区分なしで一覧に表示し、同じ10体で会議を�
   assert.deepEqual(personas.map(p => p.id), Object.keys(expected));
   const list = run('personas.mjs', ['list'], dirs);
   assert.equal(list.status, 0, list.stderr);
-  assert.match(list.stdout, /^## ペルソナ（10）/);
-  assert.doesNotMatch(list.stdout, /メインペルソナ|サブペルソナ/);
+  assert.match(list.stdout, /^## 動物（10）/);
+  assert.doesNotMatch(list.stdout, /^#+ .*(ペルソナ|メイン動物|サブ動物)/m);
   const listedIds = [...list.stdout.matchAll(/\(id: ([a-z0-9-]+)\)/g)].map(match => match[1]);
   assert.deepEqual(listedIds, Object.keys(expected));
   const readme = readFileSync(join(SKILL_DIR, 'README.md'), 'utf8');
@@ -67,9 +67,18 @@ test('標準10体を区分なしで一覧に表示し、同じ10体で会議を�
     assert.equal(`${p.emoji} ${p.name}`, expected[p.id]);
     assert.equal(p.scope, 'standard');
     assert(!('category' in p));
-    const [front] = parseFrontmatter(readFileSync(p.path, 'utf8'));
+    const [front, body] = parseFrontmatter(readFileSync(p.path, 'utf8'));
     assert(!('category' in front));
     for (const field of ['summary', 'tone', 'work', 'meeting']) assert(p[field]?.trim(), `${p.id}: ${field}`);
+    const remarks = body.split(/^### 代表的な発言\s*$/m)[1]?.split(/^#{1,3} /m)[0];
+    assert(remarks, p.id);
+    const lines = remarks.trim().split(/\r?\n/);
+    assert(lines.length >= 3 && lines.length <= 5, p.id);
+    assert.equal(new Set(lines).size, lines.length, p.id);
+    for (const line of lines) {
+      assert.match(line, /^- 「.+」$/, p.id);
+      assert.doesNotMatch(line, /[!！]/, p.id);
+    }
     assert(list.stdout.includes(`課題解決: ${p.work}`));
     assert(list.stdout.includes(`会議: ${p.meeting}`));
   }
@@ -111,6 +120,11 @@ test('同名の参加者もIDで全員を区別し、名前だけなら上位ス
   for (const members of ['id:unknown', 'ウサギ,ウサギ', 'ウサギ,id:rabbit']) {
     const invalid = run('meeting.mjs', ['init', '重複確認', '--participants', members], dirs);
     assert.equal(invalid.status, 1);
+    assert.doesNotMatch(invalid.stderr, /ペルソナ/);
+    if (members === 'id:unknown') {
+      assert.match(invalid.stderr, /動物が見つかりません/);
+      assert.match(invalid.stderr, /登録済みの動物/);
+    }
     assert(!existsSync(meetings));
   }
 
@@ -213,7 +227,7 @@ test('一覧JSONは旧区分を無視し、3スコープの優先順位と警告
 
   assert(!output.personas.some(p => p.name === 'COMMON' || p.name === '壊れた定義'));
   assert(!output.warnings.some(w => w.includes('category')));
-  assert(output.warnings.some(w => w.includes('name がない')));
+  assert(output.warnings.some(w => w.includes('name がない') && w.includes('動物の定義')));
   assert(output.warnings.some(w => w.includes('<id>.md')));
   assert(!output.personas.some(p => p.name === '旧名'));
   assert(!output.warnings.some(w => w.includes('usagi.md')));
@@ -266,7 +280,7 @@ test('複数行の要約をMarkdownとしてHTMLに出す', t => {
   assert.match(readFileSync(join(meeting, 'report.html'), 'utf8'), /<div class="text"><p>一つ目<\/p><ul><li>二つ目<\/li><\/ul><\/div>/);
 });
 
-test('各ペルソナの立場を結論より前に参加者順で出し、記入漏れ・参加者以外・長すぎを警告する', t => {
+test('各動物の立場を結論より前に参加者順で出し、記入漏れ・参加者以外・長すぎを警告する', t => {
   const dirs = workspace(t);
   const meeting = join(dirs.project, '会議');
   mkdirSync(join(meeting, 'raw'), { recursive: true });
@@ -282,7 +296,8 @@ test('各ペルソナの立場を結論より前に参加者順で出し、記�
   const result = run('meeting.mjs', ['render', meeting], dirs);
   assert.equal(result.status, 0, result.stderr);
   const report = readFileSync(join(meeting, 'report.html'), 'utf8');
-  const section = report.slice(report.indexOf('<h2>各ペルソナの立場</h2>'), report.indexOf('<h2>結論</h2>'));
+  assert.doesNotMatch(report, /ペルソナ/);
+  const section = report.slice(report.indexOf('<h2>各動物の立場</h2>'), report.indexOf('<h2>結論</h2>'));
   assert(section.indexOf('ウサギ') < section.indexOf('ネコ'));
   assert.match(section, /<div class="text"><p>まず作ろうよ。<\/p><ul><li><strong>測って<\/strong>決めよう<\/li><\/ul><\/div><div class="reply"><a href="#3-usagi-02.md">↪ 最終意見へ<\/a><\/div>/);
   assert(!section.includes('ヘビ') && !section.includes('誰？'));
@@ -298,7 +313,7 @@ test('各ペルソナの立場を結論より前に参加者順で出し、記�
   // 立場がなければセクションごと出さない
   write({});
   assert.equal(run('meeting.mjs', ['render', meeting], dirs).status, 0);
-  assert(!readFileSync(join(meeting, 'report.html'), 'utf8').includes('各ペルソナの立場'));
+  assert(!readFileSync(join(meeting, 'report.html'), 'utf8').includes('各動物の立場'));
 });
 
 test('人工ログの内容・発言順・HTML・statsが期待値と一致する', t => {

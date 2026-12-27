@@ -6,25 +6,25 @@ Give a task to a team of ten animal personas. Ask for a read-only sharing link, 
 
 ![A Japanese session showing Snake and Cat starting independent reviews of a sharing link](docs/images/parallel-start.png)
 
-[Meet the ten animals](animals-en/README.md#standard-personas) · [See the review results in Japanese](https://docs.inazumaapps.info/animals/ja/usage/work#parallel)
+[Meet the ten animals](animals-en/README.md#standard-animals) · [See the review results in Japanese](https://docs.inazumaapps.info/animals/ja/usage/work#parallel)
 
-## Install in Codex or Claude Code
+## Install in Codex, Claude Code or Antigravity
 
-For Claude Code and Codex, choose one skill. With Node.js 22.20 or later, run the command for your preferred language.
+Choose one language for Claude Code, Codex and Antigravity. With Node.js 22.20 or later, run the command for your preferred language.
 
 **English**
 
 ```sh
-npx skills add tetradice/animals --skill animals-en -g -a claude-code -a codex
+npx skills add tetradice/animals --skill animals-en -g -a claude-code -a codex -a antigravity
 ```
 
 **Japanese**
 
 ```sh
-npx skills add tetradice/animals --skill animals-ja -g -a claude-code -a codex
+npx skills add tetradice/animals --skill animals-ja -g -a claude-code -a codex -a antigravity
 ```
 
-For just one tool, omit the other tool's `-a` flag and name. You can also [install manually](animals-en/README.md#installation) and use all three modes without Node.js. HTML meeting reports require Node.js.
+Omit the `-a` flag and name for each tool you do not use. You can also [install manually](animals-en/README.md#installation) and use all three modes without Node.js. HTML meeting reports require Node.js.
 
 ## Use in a browser
 
@@ -40,7 +40,7 @@ Choose one ZIP and upload it without extracting it. Downloads become available w
 
 ## Try it
 
-In a new session, send `$animals-en` in Codex or `/animals-en` in Claude Code. When the menu appears, try one of these requests.
+In a new session, send `$animals-en` in Codex or `/animals-en` in Claude Code or Antigravity. When the menu appears, try one of these requests.
 
 | Mode | Example |
 | --- | --- |

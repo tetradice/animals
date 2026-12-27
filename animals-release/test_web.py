@@ -89,6 +89,11 @@ class GeminiArchiveTest(unittest.TestCase):
             self.assertIn(b"Gemini", entries["references/web.md"])
             self.assertNotIn(b".mjs", b"".join(entries.values()))
 
+            # Gemini 版で提供しない HTML 生成がスキルの説明に残っていないことを確認する。
+            header = entries["SKILL.md"].split(b"\n---\n", 1)[0]
+            self.assertNotIn(b"HTML", header)
+            self.assertIn(b"Task", entries["references/web.md"])
+
     def test_invalid_archives(self):
         """検査に渡す一覧も改変し、生成時との単純なバイト比較だけでは通さない。"""
         entries = self.package("animals-ja")

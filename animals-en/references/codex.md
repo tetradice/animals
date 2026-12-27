@@ -1,6 +1,6 @@
 # Running in Codex
 
-Use Codex's built-in multi-agent tools with the default agent, not a persona-specific `agent_type`. The names below reflect November 2026; use equivalents if the available tools differ. Follow [meeting.md](meeting.md) or [cooperation.md](cooperation.md) for the active mode and [collaboration.md](collaboration.md) for agent handling. This file covers tool-specific operations only.
+Use Codex's built-in multi-agent tools with the default agent, not an animal-specific `agent_type`. The names below reflect November 2026; use equivalents if the available tools differ. Follow [meeting.md](meeting.md) or [cooperation.md](cooperation.md) for the active mode and [collaboration.md](collaboration.md) for agent handling. This file covers tool-specific operations only.
 
 | Tool | Purpose |
 | --- | --- |

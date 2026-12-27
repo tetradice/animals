@@ -5,15 +5,16 @@ Use the [Web guide](../WEB.md) for installation, updates and invocation question
 ## Listing and selection
 
 - Skip home and project discovery. Read bundled `personas/` using the manual listing procedure in [SKILL.md](../SKILL.md). Overlay only definitions explicitly supplied or registered in this chat. Manage changes in the chat and return edited definitions as files or text as needed. Do not promise persistence across chats.
-- Use frontmatter for menus and lists. For a single selection the main agent reads `personas/COMMON.md` and that persona's definition and answers directly. Disclose inaccessible files and never guess definitions.
+- Use frontmatter for menus and lists. For a single selection the main agent reads `personas/COMMON.md` and that animal's definition and answers directly. Disclose inaccessible files and never guess definitions.
 
-- **Gemini Web** — selection alone or “Show the menu” displays the menu and effective list including the ten standard personas. Never infer selection from automatic matching. If instructions are lost, suggest reselecting and starting with `animals-en Problem-solving mode`. Automatic matching alone does not start persistence across tasks.
+- **Gemini Web** — selection alone or “Show the menu” displays the menu and effective list including the ten standard animals. Never infer selection from automatic matching. If instructions are lost, suggest reselecting and starting with `animals-en Problem-solving mode`. Automatic matching alone does not start persistence across tasks.
 
 ## Problem solving and meetings
 
 Follow [problem solving](cooperation.md) or [meetings](meeting.md) for procedure and reporting, and [shared rules](collaboration.md) for assignments, restarts and slot limits. Check capabilities and permissions in this chat regardless of product or plan.
 
 - In Gemini, verify separate launches, individual instructions and identifiable results before relying on delegation. CLI or API features and selecting multiple skills prove none of these. Check launches, replies and mutual review separately. Identify missing or unverified work. Without delegation, continue problem solving as the main agent. State whether a meeting occurred and how far it got. Label the main agent's analysis separately.
+  - If Gemini can't start subagents in Chat mode, explain the limitation and suggest “Open a new chat, choose Task, select `animals-en` again and resend the same request.” If the mode is unknown, start the suggestion with “If you're using Chat, …” Skip this suggestion if already in Task.
 - **Claude chat and Cowork** — use available subagent delegation to start a separate task per worker. Never assume Claude Code's Agent tool, Agent Teams or direct messaging.
 - **ChatGPT** — delegate each assignment to a separate hosted subagent. Skip Codex commands. If explicit delegation is required and missing, show the original request with “Start each worker as a separate subagent” added. Mode persistence alone grants no extra permissions.
 

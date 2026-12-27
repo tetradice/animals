@@ -40,7 +40,7 @@ function persona(root, name, fields = '', id = 'custom') {
   writeFileSync(join(dir, `${id}.md`), `\uFEFF---\r\nname: ${name}\r\nid: ${id}\r\n${fields}---\r\nDefinition\r\n`, 'utf8');
 }
 
-test('List all ten standard personas without categories and initialize a meeting with everyone', t => {
+test('List all ten standard animals without categories and initialize a meeting with everyone', t => {
   const dirs = workspace(t);
   const expected = {
     usagi: '🐰 Rabbit', fukurou: '🦉 Owl', oowashi: "🦅 Steller's Sea Eagle",
@@ -55,8 +55,8 @@ test('List all ten standard personas without categories and initialize a meeting
   assert.deepEqual(personas.map(p => p.id), Object.keys(expected));
   const list = run('personas.mjs', ['list'], dirs);
   assert.equal(list.status, 0, list.stderr);
-  assert.match(list.stdout, /^## Personas \(10\)/);
-  assert.doesNotMatch(list.stdout, /Main personas|Sub personas/);
+  assert.match(list.stdout, /^## Animals \(10\)/);
+  assert.doesNotMatch(list.stdout, /^#+ .*\bpersonas?\b|^#+ (Main|Sub) animals/im);
   const listedIds = [...list.stdout.matchAll(/\(id: ([a-z0-9-]+)\)/g)].map(match => match[1]);
   assert.deepEqual(listedIds, Object.keys(expected));
   const readme = readFileSync(join(SKILL_DIR, 'README.md'), 'utf8');
@@ -67,9 +67,18 @@ test('List all ten standard personas without categories and initialize a meeting
     assert.equal(`${p.emoji} ${p.name}`, expected[p.id]);
     assert.equal(p.scope, 'standard');
     assert(!('category' in p));
-    const [front] = parseFrontmatter(readFileSync(p.path, 'utf8'));
+    const [front, body] = parseFrontmatter(readFileSync(p.path, 'utf8'));
     assert(!('category' in front));
     for (const field of ['summary', 'tone', 'work', 'meeting']) assert(p[field]?.trim(), `${p.id}: ${field}`);
+    const remarks = body.split(/^### Representative remarks\s*$/m)[1]?.split(/^#{1,3} /m)[0];
+    assert(remarks, p.id);
+    const lines = remarks.trim().split(/\r?\n/);
+    assert(lines.length >= 3 && lines.length <= 5, p.id);
+    assert.equal(new Set(lines).size, lines.length, p.id);
+    for (const line of lines) {
+      assert.match(line, /^- “.+”$/, p.id);
+      assert.doesNotMatch(line, /[!！]/, p.id);
+    }
     assert(list.stdout.includes(`Problem solving: ${p.work}`));
     assert(list.stdout.includes(`Meeting: ${p.meeting}`));
   }
@@ -111,6 +120,11 @@ test('Distinguish namesakes by ID and resolve plain names in scope order', t => 
   for (const members of ['id:unknown', 'Rabbit,Rabbit', 'Rabbit,id:rabbit']) {
     const invalid = run('meeting.mjs', ['init', 'Invalid participants', '--participants', members], dirs);
     assert.equal(invalid.status, 1);
+    assert.doesNotMatch(invalid.stderr, /\bpersonas?\b/i);
+    if (members === 'id:unknown') {
+      assert.match(invalid.stderr, /animals not found/);
+      assert.match(invalid.stderr, /Registered animals/);
+    }
     assert(!existsSync(meetings));
   }
 
@@ -213,7 +227,7 @@ test('List JSON ignores legacy categories and preserves scope precedence and war
 
   assert(!output.personas.some(p => p.name === 'COMMON' || p.name === 'Broken definition'));
   assert(!output.warnings.some(w => w.includes('category')));
-  assert(output.warnings.some(w => w.includes('missing frontmatter name')));
+  assert(output.warnings.some(w => w.includes('missing frontmatter name') && w.includes('animal definition')));
   assert(output.warnings.some(w => w.includes('<id>.md')));
   assert(!output.personas.some(p => p.name === 'Légacy'));
   assert(!output.warnings.some(w => w.includes('usagi.md')));
@@ -282,7 +296,8 @@ test('Show stances before the conclusion in participant order and warn about mis
   const result = run('meeting.mjs', ['render', meeting], dirs);
   assert.equal(result.status, 0, result.stderr);
   const report = readFileSync(join(meeting, 'report.html'), 'utf8');
-  const section = report.slice(report.indexOf('<h2>Each persona\'s stance</h2>'), report.indexOf('<h2>Conclusion</h2>'));
+  assert.doesNotMatch(report, /\bpersonas?\b/i);
+  const section = report.slice(report.indexOf('<h2>Each animal\'s stance</h2>'), report.indexOf('<h2>Conclusion</h2>'));
   assert(section.indexOf('Rabbit') < section.indexOf('Cat'));
   assert.match(section, /<div class="text"><p>Build it first.<\/p><ul><li><strong>Measure<\/strong> to decide<\/li><\/ul><\/div><div class="reply"><a href="#3-usagi-02.md">↪ Go to final opinion<\/a><\/div>/);
   assert(!section.includes('Snake') && !section.includes('Who?'));

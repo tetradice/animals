@@ -75,12 +75,12 @@ export function initMeeting(topic, names, projectDir) {
   const { personas, warnings } = loadPersonas(projectDir);
   for (const warning of warnings) console.error(`Warning: ${warning}`);
 
-  // Accept IDs so personas with the same display name can participate together.
+  // Accept IDs so animals with the same display name can participate together.
   const members = names.map(name => name.startsWith('id:') ? personas.get(name.slice(3)) : findByName(personas, name));
   const missing = names.filter((name, index) => !members[index]);
   if (missing.length) {
-    console.error(`Error: personas not found: ${missing.join(', ')}`);
-    console.error(`Registered personas: ${[...personas.values()].map(p => `${p.name} (id:${p.id})`).join(', ') || '(none)'}`);
+    console.error(`Error: animals not found: ${missing.join(', ')}`);
+    console.error(`Registered animals: ${[...personas.values()].map(p => `${p.name} (id:${p.id})`).join(', ') || '(none)'}`);
     return 1;
   }
   if (!names.length) {
@@ -90,7 +90,7 @@ export function initMeeting(topic, names, projectDir) {
 
   // Reject duplicate speaker IDs before creating any directories.
   if (new Set(members.map(p => p.id)).size !== members.length) {
-    console.error('Error: duplicate participant. Use id:ID to distinguish personas with the same name.');
+    console.error('Error: duplicate participant. Use id:ID to distinguish animals with the same name.');
     return 1;
   }
 
@@ -230,7 +230,7 @@ export function loadMessages(rawDir, participants) {
     } else if (bodyLength >= SUMMARY_CHECK_MIN_BODY && summaryLength >= bodyLength * SUMMARY_MAX_RATIO) {
       notices.push(`${file}: summary is nearly as long as the original (${summaryLength} of ${bodyLength} characters) and may not cut unneeded wording.`);
     } else if (summaryLength >= SUMMARY_COPY_MIN_LENGTH && body.includes(summary)) {
-      notices.push(`${file}: summary may be copied from the original rather than paraphrased in the persona tone.`);
+      notices.push(`${file}: summary may be copied from the original rather than paraphrased in the animal’s voice.`);
     }
     if (front.from !== MODERATOR_ID && !participants.has(front.from)) notices.push(`${file}: speaker ${front.from} is not a participant.`);
     let sentAt = toTimestamp(front.sent_at || '');
@@ -292,7 +292,7 @@ export function buildReport(meta, participants, messages, notices) {
   return report;
 }
 
-/** List each persona's stance in participant order using the message frame, with a link to their last message. */
+/** List each animal's stance in participant order using the message frame, with a link to their last message. */
 function buildStances(stances, participants, messages) {
   if (typeof stances !== 'object' || stances === null || Array.isArray(stances)) return '';
   const items = [];
@@ -307,7 +307,7 @@ function buildStances(stances, participants, messages) {
       + `<div class="who"><b>${esc(p.name)}</b></div><div class="text">${renderSummary(text)}</div>${linkHtml}</div></div>`);
   }
   if (!items.length) return '';
-  return '<section><h2>Each persona\'s stance</h2><p class="lead">Summarized by the moderator from the whole meeting, in each persona\'s tone.</p>\n'
+  return '<section><h2>Each animal\'s stance</h2><p class="lead">Summarized by the moderator from the whole meeting, in each animal\'s tone.</p>\n'
     + items.join('\n') + '</section>';
 }
 

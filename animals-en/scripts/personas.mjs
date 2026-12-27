@@ -1,4 +1,4 @@
-/** Load standard, user, and project definitions and list personas. */
+/** Load standard, user, and project definitions and list animals. */
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -66,7 +66,7 @@ export function loadPersonas(projectDir = '.') {
         warnings.push(`${path}: unsupported frontmatter "${line}". Use one key: value line per field.`);
       }
       if (!front?.name) {
-        warnings.push(`${path}: missing frontmatter name; not treated as a persona.`);
+        warnings.push(`${path}: missing frontmatter name; skipping this animal definition.`);
         continue;
       }
       // Require valid IDs and matching filenames
@@ -107,9 +107,9 @@ function displayOrder({ display_order: value }) {
   return /^\d+$/.test(value) && Number.isSafeInteger(order) ? order : Number.MAX_VALUE;
 }
 
-/** List effective personas with selection hints for each mode. */
+/** List effective animals with selection hints for each mode. */
 function printList(personas) {
-  console.log(`## Personas (${personas.length})`);
+  console.log(`## Animals (${personas.length})`);
   for (const persona of personas) {
     let scope = SCOPE_LABELS[persona.scope];
     if (persona.overrides.length) scope += `; overrides ${persona.overrides.map(s => SCOPE_LABELS[s]).join(" / ")}`;

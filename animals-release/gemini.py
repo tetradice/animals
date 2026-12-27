@@ -50,7 +50,7 @@ def section(text, start, end, replacement):
 def render_skill(text, ja, personas):
     """手動の一覧取得とチャット内のスコープを使い、同梱の案内に誘導する。"""
     text = section(text, "**Node.js" if ja else " **Node.js", "\n\n", "")
-    text = section(text, "| スコープ |" if ja else "| Scope |", "- ペルソナのファイル名" if ja else "- Name files",
+    text = section(text, "| スコープ |" if ja else "| Scope |", "- 動物の定義ファイル名" if ja else "- Name files",
                    "チャットで提供された定義、同梱の標準定義の順に使う。\n\n" if ja else
                    "Use definitions provided in this chat first, then bundled defaults.\n\n")
     text = text.replace("表の上（プロジェクト ＞ ユーザー ＞ 標準）", "優先順位の高い")
@@ -69,7 +69,8 @@ def render_skill(text, ja, personas):
     text = section(text, "、[codex.md]" if ja else ", and the applicable guide for",
                    "[web.md](references/web.md)", "、" if ja else ", ")
     text = text.replace("、保存済み会議のHTML化にも使用する。", "にも使用する。")
-    text = text.replace(", and generating HTML from saved meetings.", ".")
+    text = text.replace(", for clearing the selection, and for generating HTML from saved meetings.",
+                        ", and for clearing the selection.")
     return text.replace(" on the Web |", " |")
 
 

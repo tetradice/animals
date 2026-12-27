@@ -1,11 +1,11 @@
-# Persona meetings
+# Animal meetings
 
 Examine one topic from different perspectives. In opinion collection, share independent observations. In discussion, also question, challenge, and supplement one another's views, then reconsider.
 
 ## Preparation
 
-1. **Select participants.** Follow "Choosing personas" in [SKILL.md](../SKILL.md).
-   - "Everyone" means all effective personas. For a plain list ("Rabbit and Cat, hold a meeting"), use only those named.
+1. **Select participants.** Follow "Choosing animals" in [SKILL.md](../SKILL.md).
+   - "Everyone" means all effective animals. For a plain list ("Rabbit and Cat, hold a meeting"), use only those named.
    - When free to choose, usually select two to four by topic, or four to six for a broad range of perspectives. Honor a requested count first.
    - For partial choices ("include Snake too"), include everyone named and fill only the remaining places. Add nobody if the names already reach or exceed the upper limit. Briefly explain automatic choices.
 
@@ -87,7 +87,7 @@ From opening through final opinions, the moderator posts the following updates i
 ## Participant instructions (append to template)
 
 ```text
-This is a persona meeting. Topic: <topic>
+This is an animal meeting. Topic: <topic>
 Participants: <emoji name (id) list>
 Meeting log: <MEETING_DIR>/raw/
 Format: <opinion collection/discussion>
@@ -114,21 +114,21 @@ kind: <initial opinion|question|objection|addition|answer|final opinion>
 sent_at: <actual send time, ISO 8601 to seconds, e.g. 2026-11-26T10:05:12; obtain current time with a command or tool>
 reply_to: <filename of the message being answered, e.g. 2-lion-02.md; omit the line if not a reply; required for answers>
 summary: |
-  <a summary of the message. Aim for 3 to 5 lines. A line is one sentence of up to about 25 words; each sentence in a paragraph and each list item counts as one line (blank lines do not count). A short message may need only 1 or 2 lines, and you may exceed the guide when there are too many points to cut. Keep the conclusion or claim first, plus the reasons and concrete proposals essential to judging it; leave details and asides to the original. Cut greetings, preambles, repetition, source citations such as file names or line numbers, and wordy phrasing. Paraphrase in your persona's tone instead of copying the original>
+  <a summary of the message. Aim for 3 to 5 lines. A line is one sentence of up to about 25 words; each sentence in a paragraph and each list item counts as one line (blank lines do not count). A short message may need only 1 or 2 lines, and you may exceed the guide when there are too many points to cut. Keep the conclusion or claim first, plus the reasons and concrete proposals essential to judging it; leave details and asides to the original. Cut greetings, preambles, repetition, source citations such as file names or line numbers, and wordy phrasing. Paraphrase in your animal's tone instead of copying the original>
 
   <Start each sentence on a new line. Insert a blank line where the topic changes. Put prioritized proposals or parallel items one per line, starting with "- " or "1. ". The HTML report renders this as Markdown (paragraphs, bullet and numbered lists, **bold**, and `code`). Indent every line by two spaces>
 ---
 <exact original sent message>
 ```
 
-Check `raw/` for the filename of the message being answered. `tone` comes from your own persona's frontmatter. The moderator may pass `<your persona's tone>` as an unfilled placeholder and let you read it yourself. `tone` sets only the voice. Follow the length guide above (3 to 5 lines), not the length of the tone examples.
+Check `raw/` for the filename of the message being answered. `tone` comes from the frontmatter of your own definition file. The moderator may pass `<your animal's tone>` as an unfilled placeholder and let you read it yourself. `tone` sets only the voice. Follow the length guide above (3 to 5 lines), not the length of the tone examples.
 
 Include the line “For each statement sent directly to another participant, notify the moderator of its filename…” only in direct mode, and only when the tool-specific file gives a way to notify the moderator mid-round. Omit it in relay mode, where every statement already returns to the moderator.
 
 ## Recording rules
 
 - Record only messages actually sent. Never invent or reconstruct a conversation after the meeting.
-- Senders record their own messages. If a participant cannot write or a record is missing, the main agent saves the received original verbatim and adds `recorded_by: moderator` to frontmatter. Any moderator-written summary follows the persona's `tone`.
+- Senders record their own messages. If a participant cannot write or a record is missing, the main agent saves the received original verbatim and adds `recorded_by: moderator` to frontmatter. Any moderator-written summary follows the animal's `tone`.
 - Moderator instructions and forwards may be recorded with `from: moderator`; plain forwards need not be recorded.
 - One file per message avoids concurrent write conflicts.
 - Record known communication failures, unresponsive agents, and missing logs in `meta.json` `issues`.
@@ -139,15 +139,15 @@ Include the line “For each statement sent directly to another participant, not
 2. Complete `MEETING_DIR/meta.json` from actual messages:
    - `mode`: `direct` or `relay`; for opinion collection use the mode chosen during preparation.
    - `conclusion` summarizes the outcome of discussion or the perspectives gathered in opinion collection. Do not infer decisions or consensus from opinion collection.
-   - `stances`: each persona's stance. For every participant who spoke, key by `id` and summarize their claims and position across the whole meeting in 2 to 3 lines (one sentence per line, `\n` between lines). Reflect what they changed and what they held firm on in their final opinion, and add no claims they did not actually make. Write in that persona's `tone` from `participants` (for example `{"usagi": "Let's build a small version and measure it.\nWe can automate the manual checks."}`).
+   - `stances`: each animal's stance. For every participant who spoke, key by `id` and summarize their claims and position across the whole meeting in 2 to 3 lines (one sentence per line, `\n` between lines). Reflect what they changed and what they held firm on in their final opinion, and add no claims they did not actually make. Write in that animal's `tone` from `participants` (for example `{"usagi": "Let's build a small version and measure it.\nWe can automate the manual checks."}`).
    - `agreements`, `disagreements`, `open_issues`: arrays of agreements/decisions, differing views, and unresolved issues respectively.
    - `issues`: missing records, communication failures, and similar problems.
    - `tokens`: integer sum of participants' usage only if reported by tools; otherwise leave `null`.
-3. **Read `stances` to check them.** Verify that they are consistent with what was said, in each persona's `tone`, and free of mixed voices, and fix them if needed. Never skip this, with or without HTML, because the final response shows them to the user.
+3. **Read `stances` to check them.** Verify that they are consistent with what was said, in each animal's `tone`, and free of mixed voices, and fix them if needed. Never skip this, with or without HTML, because the final response shows them to the user.
 4. Only if the user explicitly requested HTML, follow “Generate an HTML report” below. Otherwise skip `render` and the full review of logged summaries and proceed to the final response.
 5. Report the following in order:
    1. The content of `conclusion`.
-   2. Each persona's stance: always include the `stances` text for every participant in this form, even with many participants. Keep line breaks.
+   2. Each animal's stance: always include the `stances` text for every participant in this form, even with many participants. Keep line breaks.
       ```text
       > 🐰 **Rabbit**: Let's build a small version and measure it.
       > We can automate the manual checks.
@@ -163,5 +163,5 @@ Include the line “For each statement sent directly to another participant, not
    ```powershell
    node "<SKILL_DIR>/scripts/meeting.mjs" render "<MEETING_DIR>"
    ```
-3. **Read the summaries to check content and tone.** The script warns only when a summary's line or character count is far outside the guide, when it is nearly as long as its original, or when it is copied from it. Compare each summary with its original to verify that it keeps the conclusion or claim and the reasons and proposals essential to judging it, and that it matches its persona's `tone` without mixing voices. Fix affected `summary` fields, add `recorded_by: moderator`, and regenerate HTML if needed. `stances` are checked in step 3 of “Finish”.
+3. **Read the summaries to check content and tone.** The script warns only when a summary's line or character count is far outside the guide, when it is nearly as long as its original, or when it is copied from it. Compare each summary with its original to verify that it keeps the conclusion or claim and the reasons and proposals essential to judging it, and that it matches its animal's `tone` without mixing voices. Fix affected `summary` fields, add `recorded_by: moderator`, and regenerate HTML if needed. `stances` are checked in step 3 of “Finish”.
 4. On success, give the full `report.html` path and `file:///` URL printed by the script, plus any remaining warnings. On failure, explain the cause.

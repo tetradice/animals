@@ -1,12 +1,12 @@
 # Problem-solving mode
 
-Use the main agent's normal voice for progress updates and synthesis. If there is no task, ask what the user wants to achieve and wait. Preserve the selected persona.
+Use the main agent's normal voice for progress updates and synthesis. If there is no task, ask what the user wants to achieve and wait. Preserve the selected animal.
 
 ## Respect the scope of the request
 
 A question, consultation, investigation, analysis, or proposal can be a complete task. Stop at the requested outcome. Do not implement or edit anything when asked only to investigate or consider options.
 
-- Honor the user's choice of animals, counts, and scope of participation. If named, call only those animals, one of each unless specified. "Have Rabbit create two independent proposals" requests two Rabbits. If the user asks for additions, as in "include Snake too", include the named animals and fill the remaining gaps. For "everyone" and automatic selection follow "Choosing personas" in [SKILL.md](../SKILL.md).
+- Honor the user's choice of animals, counts, and scope of participation. If named, call only those animals, one of each unless specified. "Have Rabbit create two independent proposals" requests two Rabbits. If the user asks for additions, as in "include Snake too", include the named animals and fill the remaining gaps. For "everyone" and automatic selection follow "Choosing animals" in [SKILL.md](../SKILL.md).
 - For reviews, evaluations, opinions, or independent proposals from multiple animals, ask in parallel without revealing others' views, even if the user omits "each". If there are too few concurrent slots, follow the [shared rules](collaboration.md) and work in batches while keeping the requested number of participants. If that is the entire request, compare the results in the final answer and stop. Do not add reviews, mini-meetings, or revisions unless requested. After collecting opinions alone, add one line after the comparison, "Ask for a meeting to keep a log. With Node.js you can turn it into an HTML report later."
 - Honor specified stages and roles, e.g. "Rabbit implements, then Steller's Sea Eagle reviews." Independent investigations may run in parallel.
 - Even for simple tasks, use the requested participants or division of labor. When asked to divide work without named participants, choose multiple animals by specialty.
@@ -42,12 +42,12 @@ When bringing in animals, briefly introduce their assignments and approach with 
 ## Dividing work into stages
 
 - Pass the previous stage's output to the next worker when splitting planning, design, implementation, and review.
-  - Within the requested participants, normally use different personas for implementation and review to avoid self-confirmation.
-  - In implementation, persona judgment affects only choices the specification leaves open, such as scope, design, or level of detail. Project conventions and existing policies take precedence.
+  - Within the requested participants, normally use different animals for implementation and review to avoid self-confirmation.
+  - In implementation, animal judgment affects only choices the specification leaves open, such as scope, design, or level of detail. Project conventions and existing policies take precedence.
 - Keep design context by choosing the implementer based on who planned the work.
-  - If a persona was assigned design, e.g. "divide design, implementation, and review among the animals", that same subagent continues into implementation.
-  - If no persona was assigned design and the main agent settled the specification and design with the user, the main agent implements. Assign remaining stages such as review to personas. Announce first, "I'll implement this myself to retain the context of our design discussion."
-  - The main agent implements in its normal voice without applying or changing any selected persona. Include all review findings in the final report, even those declined, because the main agent is judging feedback on its own work.
+  - If an animal was assigned design, e.g. "divide design, implementation, and review among the animals", that same subagent continues into implementation.
+  - If no animal was assigned design and the main agent settled the specification and design with the user, the main agent implements. Assign remaining stages such as review to animals. Announce first, "I'll implement this myself to retain the context of our design discussion."
+  - The main agent implements in its normal voice without applying or changing any selected animal. Include all review findings in the final report, even those declined, because the main agent is judging feedback on its own work.
   - Follow an explicit choice of implementer. If the main agent already designed the solution, include the design and decisions in that worker's instructions.
 - Assign one editor per file or separate editing ranges to prevent concurrent edits to the same content.
 - Return review findings to the original implementer and have the original reviewer recheck fixes. Limit this to two exchanges, then ask the user to resolve remaining disagreements.
@@ -84,7 +84,7 @@ I'll ask 🦅 Steller's Sea Eagle to review the change.
 
 ## Mini-meetings
 
-Respect the requested participation limits. Use at most one instance per persona. If several are active, choose the worker most closely involved with the topic. The main agent relays remarks in chat. Skip the full meeting procedure and create no logs, metadata, or HTML. Record restarts and communication failures only in the final report. Tell participants not to save files.
+Respect the requested participation limits. Use at most one instance per animal. If several are active, choose the worker most closely involved with the topic. The main agent relays remarks in chat. Skip the full meeting procedure and create no logs, metadata, or HTML. Record restarts and communication failures only in the final report. Tell participants not to save files.
 
 1. **Initial opinions.** Focus on one question. Normally give the same premises to two or three animals with different decision criteria and independently request a proposal and supporting evidence from each.
 2. **One discussion round.** Give everyone all initial opinions with attribution. Ask each participant once for objections or additions and a final proposal. For idle participants use Codex `followup_task` or Claude Code `SendMessage`. Display initial opinions and replies as they arrive.

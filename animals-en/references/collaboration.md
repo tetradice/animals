@@ -1,16 +1,16 @@
 # Subagents in meeting and problem-solving modes
 
-The main agent starts and coordinates personas and combines their results.
+The main agent starts and coordinates animals and combines their results.
 
-- Use the main agent's normal voice for progress and synthesis, even when a persona is selected. Always use `<emoji> <reporting name>` in text, e.g. "🐰 Rabbit (2) is checking." The main agent does not introduce itself as an animal.
+- Use the main agent's normal voice for progress and synthesis, even when an animal is selected. Always use `<emoji> <reporting name>` in text, e.g. "🐰 Rabbit (2) is checking." The main agent does not introduce itself as an animal.
 - In problem-solving mode use the [relay format](cooperation.md) for quoted results, reports, remarks and summaries. The colon in the template below is internal in this mode. For quoted results in regular meetings, identify the speaker first, e.g. `🐰 Rabbit:`.
 - For reviews, opinions, and evaluations, prohibit file edits except for saving meeting logs.
 - Subagents must never run git commit or push. When needed, the main agent commits after the requested work and required reviews are complete.
 
-## Starting and reusing a persona
+## Starting and reusing an animal
 
-- Normally use one agent per persona. Send follow-ups, fixes, and rechecks to the original worker.
-- For multiple instances in problem-solving mode, follow "Calling animals" in [cooperation.md](cooperation.md). Meetings and mini-meetings allow at most one instance per persona. Meeting logs and `meeting.mjs` identify speakers by `id`.
+- Normally use one agent per animal. Send follow-ups, fixes, and rechecks to the original worker.
+- For multiple instances in problem-solving mode, follow "Calling animals" in [cooperation.md](cooperation.md). Meetings and mini-meetings allow at most one instance per animal. Meeting logs and `meeting.mjs` identify speakers by `id`.
 - Give multiple instances separate tasks or verification perspectives. Keep them from editing the same file. Track each worker's communication address and reporting name.
 - Normally use `id` as the address and unique names such as `usagi-2` and `usagi-3` for additional instances. Use "Rabbit" for one or "Rabbit (1)", "Rabbit (2)", etc. for several. If adding another later, relay future reports from the first as "(1)". Keep the original `id` and definition unchanged.
 - Before restarting, stop the old agent or, if impossible, confirm it is unresponsive. Include its original statements and outputs verbatim in the restart instructions. Record the restart in `meta.json` `issues` for meetings or the final report otherwise.
@@ -24,17 +24,17 @@ The main agent starts and coordinates personas and combines their results.
 
 ## Subagent instruction template
 
-Use generic subagents without persona-specific agent definitions. Where supported, start without inheriting main-agent history. Supply the necessary context in the instructions.
+Use generic subagents without animal-specific agent definitions. Where supported, start without inheriting main-agent history. Supply the necessary context in the instructions.
 
 Take emoji, name, `id`, and effective definition path from "Get the effective list" in [SKILL.md](../SKILL.md). Without Node.js the main agent need only read frontmatter. Use the reporting name determined above. Meeting logs use `id` for `from` and `to`.
 
 ```text
-Work as the persona "<emoji> <name>".
+Work as "<emoji> <name>".
 First read these two files and follow their policies, personality, and decision criteria.
 - <absolute SKILL_DIR>/personas/COMMON.md
-- <absolute path to this persona's effective definition>
-Do not read other personas' files or edit persona definitions.
-Explicit user instructions and project rules take precedence over the persona definition.
+- <absolute path to this animal's effective definition>
+Do not read other animals' files or edit animal definitions.
+Explicit user instructions and project rules take precedence over the animal’s definition.
 Do not run git commit or push. The main agent handles commits.
 
 ## Assignment
@@ -46,5 +46,5 @@ Start your result with "<emoji> <reporting name>:". In all user-facing text, pre
 
 ## Failures
 
-- If startup, response, or file saving fails, state in the final report which persona's result is missing. Never infer it from other personas.
+- If startup, response, or file saving fails, state in the final report which animal's result is missing. Never infer it from other animals.
 - If necessary, try restarting once following the procedure above. Report any continued failure.

@@ -1,10 +1,10 @@
 # Codex での実行
 
-Codex標準のマルチエージェント機能を使う。ペルソナ専用の `agent_type` は作らず、既定のエージェントを使う。以下は2026年11月時点のツール名。利用可能なツールが異なる場合は、同等の機能を使う。進行の手順はモードに応じて [meeting.md](meeting.md) または [cooperation.md](cooperation.md)、エージェントの扱い方は [collaboration.md](collaboration.md) に従い、このファイルはツール固有の操作だけを示す。
+Codex標準のマルチエージェント機能を使う。動物専用の `agent_type` は作らず、既定のエージェントを使う。以下は2026年11月時点のツール名。利用可能なツールが異なる場合は、同等の機能を使う。進行の手順はモードに応じて [meeting.md](meeting.md) または [cooperation.md](cooperation.md)、エージェントの扱い方は [collaboration.md](collaboration.md) に従い、このファイルはツール固有の操作だけを示す。
 
 | ツール | 用途 |
 | --- | --- |
-| `spawn_agent` | 参加者を起動する。`task_name` に通信先の名前（通常は `id`、同じペルソナの2体目は `usagi-2` など）、`fork_turns: "none"`、`message` に指示文を渡す。`agent_type` は省略する |
+| `spawn_agent` | 参加者を起動する。`task_name` に通信先の名前（通常は `id`、同じ動物の2体目は `usagi-2` など）、`fork_turns: "none"`、`message` に指示文を渡す。`agent_type` は省略する |
 | `send_message` | 既存エージェントにメッセージを送る（相手の新しいターンは始まらない） |
 | `followup_task` | 既存エージェントに追加の作業を送り、待機中ならターンを開始させる |
 | `wait_agent` | いずれかのエージェントからの更新を待つ |

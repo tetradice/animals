@@ -23,7 +23,7 @@ const SUMMARY_SHORT_CHECK_MIN_BODY = 600;
 /** 要約が原文とほぼ同じ長さかを確かめる原文の最小文字数と比。 */
 const SUMMARY_CHECK_MIN_BODY = 200;
 const SUMMARY_MAX_RATIO = 0.8;
-/** 各ペルソナの立場（2～3行）の目安を大きく外れたと判断する行数・文字数。 */
+/** 各動物の立場（2～3行）の目安を大きく外れたと判断する行数・文字数。 */
 const STANCE_WARN_MAX_LINES = 4;
 const STANCE_WARN_MAX_LENGTH = 200;
 const SLUG_MAX_LENGTH = 30;
@@ -75,12 +75,12 @@ export function initMeeting(topic, names, projectDir) {
   const { personas, warnings } = loadPersonas(projectDir);
   for (const warning of warnings) console.error(`警告: ${warning}`);
 
-  // 同名のペルソナも区別できるよう、選出済みのIDを直接受け付ける
+  // 同名の動物も区別できるよう、選出済みのIDを直接受け付ける
   const members = names.map(name => name.startsWith('id:') ? personas.get(name.slice(3)) : findByName(personas, name));
   const missing = names.filter((name, index) => !members[index]);
   if (missing.length) {
-    console.error(`エラー: ペルソナが見つかりません: ${missing.join('、')}`);
-    console.error(`登録済みのペルソナ: ${[...personas.values()].map(p => `${p.name} (id:${p.id})`).join('、') || '（なし）'}`);
+    console.error(`エラー: 動物が見つかりません: ${missing.join('、')}`);
+    console.error(`登録済みの動物: ${[...personas.values()].map(p => `${p.name} (id:${p.id})`).join('、') || '（なし）'}`);
     return 1;
   }
   if (!names.length) {
@@ -90,7 +90,7 @@ export function initMeeting(topic, names, projectDir) {
 
   // 同じIDの発言は区別できないため、保存先を作る前に重複を検出する
   if (new Set(members.map(p => p.id)).size !== members.length) {
-    console.error('エラー: 同じ参加者が複数回指定されています。同名の別人は id:固定ID で指定してください。');
+    console.error('エラー: 同じ参加者が複数回指定されています。同名の動物は id:固定ID で指定してください。');
     return 1;
   }
 
@@ -175,7 +175,7 @@ export function renderMeeting(meetingDir) {
   return 0;
 }
 
-/** 各ペルソナの立場の記入漏れ・宛先違い・長すぎを確認する。 */
+/** 各動物の立場の記入漏れ・宛先違い・長すぎを確認する。 */
 export function checkStances(stances, participants, spoken) {
   if (typeof stances !== 'object' || Array.isArray(stances)) return ['meta.json の stances は「参加者のid: 立場」のオブジェクトで記入してください。'];
   const notices = [];
@@ -292,7 +292,7 @@ export function buildReport(meta, participants, messages, notices) {
   return report;
 }
 
-/** 各ペルソナの立場を参加者順に発言と同じ枠で並べ、最後の発言へのリンクを添える。 */
+/** 各動物の立場を参加者順に発言と同じ枠で並べ、最後の発言へのリンクを添える。 */
 function buildStances(stances, participants, messages) {
   if (typeof stances !== 'object' || stances === null || Array.isArray(stances)) return '';
   const items = [];
@@ -307,7 +307,7 @@ function buildStances(stances, participants, messages) {
       + `<div class="who"><b>${esc(p.name)}</b></div><div class="text">${renderSummary(text)}</div>${linkHtml}</div></div>`);
   }
   if (!items.length) return '';
-  return '<section><h2>各ペルソナの立場</h2><p class="lead">司会が会議全体の発言から、各ペルソナの口調でまとめたものです。</p>\n'
+  return '<section><h2>各動物の立場</h2><p class="lead">司会が会議全体の発言から、各動物の口調でまとめたものです。</p>\n'
     + items.join('\n') + '</section>';
 }
 

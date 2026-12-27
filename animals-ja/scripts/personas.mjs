@@ -66,7 +66,7 @@ export function loadPersonas(projectDir = '.') {
         warnings.push(`${path} の frontmatter「${line}」は読めない書式です。値は1行の key: value で書いてください。`);
       }
       if (!front?.name) {
-        warnings.push(`${path} に frontmatter の name がないため、ペルソナとして扱いません。`);
+        warnings.push(`${path} に frontmatter の name がないため、この動物の定義を読み込みません。`);
         continue;
       }
       // IDとファイル名が一致しない定義には移行を求める
@@ -96,7 +96,7 @@ export function loadPersonas(projectDir = '.') {
   return { personas, warnings };
 }
 
-/** 名前からペルソナを引く。同じ名前が複数あれば、上位スコープ（一覧で先に読んだ方）を返す。 */
+/** 名前から動物を引く。同じ名前が複数あれば、上位スコープ（一覧で先に読んだ方）を返す。 */
 export function findByName(personas, name) {
   return [...personas.values()].find(persona => persona.name === name);
 }
@@ -107,9 +107,9 @@ function displayOrder({ display_order: value }) {
   return /^\d+$/.test(value) && Number.isSafeInteger(order) ? order : Number.MAX_VALUE;
 }
 
-/** 有効なペルソナと、モードごとの選出の目安を表示する。 */
+/** 有効な動物と、モードごとの選出の目安を表示する。 */
 function printList(personas) {
-  console.log(`## ペルソナ（${personas.length}）`);
+  console.log(`## 動物（${personas.length}）`);
   for (const persona of personas) {
     let scope = SCOPE_LABELS[persona.scope];
     if (persona.overrides.length) scope += `・${persona.overrides.map(s => SCOPE_LABELS[s]).join('／')}を上書き`;
