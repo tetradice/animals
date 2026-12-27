@@ -18,7 +18,7 @@ animals-ja は、Codex・Claude Code・Antigravity で使える Agent Skill で�
 | --- | --- | --- |
 | Claude（通常チャット） | `/animals-ja` | Cowork でも同じ ZIP を使えます。 |
 | ChatGPT | `@animals-ja` | 「＋」から名前を検索することもできます。 |
-| Gemini | `@animals-ja` または `/animals-ja` | 画面によって記号が異なります。分担には Task をおすすめします。 |
+| Gemini | `@animals-ja` または `/animals-ja` | 画面によって記号が異なります。分担には、利用できれば Task をおすすめします。 |
 
 ### PC にインストールして使う
 
@@ -51,9 +51,11 @@ Web版では上の表の記号を入力し、候補からスキルまたはプ�
 
 例えば、映画祭アプリのボタンと保存後の案内を手分けして見直したときには、こんな声が届きました。
 
-> 🐱 ネコ：「登録」って、押したら席も取れるのかな？ 初めて見る人がボタンだけで迷わずに済むか、見てみるね。
+> **🐱 ネコ**\
+> 「登録」って、押したら席も取れるのかな？ 初めて見る人がボタンだけで迷わずに済むか、見てみるね。
 >
-> 🦚 クジャク：「処理完了」は少し無機質で、チケットまで取れたようにも響きます。まずは「予定を保存しました」と、選んだ人の行動を主役にするのが素敵だと感じます。
+> **🦚 クジャク**\
+> 「処理完了」は少し無機質で、チケットまで取れたようにも響きます。まずは「予定を保存しました」と、選んだ人の行動を主役にするのが素敵だと感じます。
 
 **会議モード**では、動物たちが自分の視点から意見を出します。たとえば「会員登録は任意でいい」という結論が同じでも、初めて使う人の手間を気にするのか、アカウントを管理する負担を気にするのかで、次に確かめたいことが変わります。
 
@@ -102,7 +104,7 @@ cmd /c mklink /J "%USERPROFILE%\.claude\skills\animals-ja" "<clone先>\animals-j
 cmd /c mklink /J "%USERPROFILE%\.gemini\config\skills\animals-ja" "<clone先>\animals-ja"
 ```
 
-macOS・Linux:
+macOS・Linux では `<clone先>` にリポジトリの絶対パス（例：`/Users/me/animals`）を指定します。
 
 ```sh
 mkdir -p ~/.agents/skills ~/.claude/skills ~/.gemini/config/skills
@@ -149,7 +151,7 @@ Node.js 22・24・26系に対応しています。外部npmパッケージのイ
 
 ## 更新
 
-`npx skills` で全プロジェクト共通に導入した場合、`npx skills check -g` で更新の有無を確認し、`npx skills update animals-ja -g` で更新します。プロジェクト単位で導入した場合は、そのプロジェクトで `-g` を外して実行します。
+`npx skills` で全プロジェクト共通に導入した場合、`npx skills check -g` で更新の有無を確認し、`npx skills update animals-ja -g` で更新します。プロジェクトだけを対象にする場合は、そのフォルダで `npx skills check -p` と `npx skills update animals-ja -p` を実行します。範囲を省略すると、全プロジェクト共通のスキルも対象になることがあります。
 
 手動で導入した場合は、clone した場所で `git pull` します（コピーで導入した場合は、`animals-ja` フォルダを新しいものに置き換えます）。追加した動物の定義と会議ログはスキルの外に保存されるため、更新しても消えません。旧定義の `category` は無視され、以前 `sub` を指定した動物も自動選出の候補になります。`work`・`meeting` がない既存の定義は、紹介文などをもとに選びます。
 

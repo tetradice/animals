@@ -6,13 +6,15 @@ Register the English ZIP once without extracting it. No local development tools 
 
 You must be at least 18 and signed in to Gemini to add a skill.
 
-**We recommend Task mode in Gemini.** Task can sometimes start a separate subagent for each animal even when Chat can't, using the same account and model.
+**For delegation, use Task mode if available.** [Task requires](https://support.google.com/gemini/answer/17094507?hl=en) a personal Google Account with History on. Regional restrictions apply, and work and school accounts cannot use Task.
+
+Task can sometimes start a separate subagent for each animal even when Chat can't, using the same account and model.
 
 1. In [Gemini](https://gemini.google.com/), open Skills → Create → upload icon. Choose [`animals-en-gemini.zip`](https://github.com/tetradice/animals/releases/latest/download/animals-en-gemini.zip) without extracting it. Select Upload, review the skill and click Create.
-2. In a new chat, select **Task** below the message box. Type `@animals-en`, select `animals-en` from the suggestions and send your request. If `@` doesn't show skills, try `/animals-en`. With automatic matching enabled, you can also say “Animals, help me plan bread reservations.”
+2. You can check the menu in Chat. To try delegation, select **Task** below the message box if available. Type `@animals-en`, select `animals-en` from the suggestions and send your request. If `@` doesn't show skills, try `/animals-en`. With automatic matching enabled, you can also say “Animals, help me plan bread reservations.”
 3. For [updates](https://support.google.com/gemini/answer/17094296?co=GENIE.Platform%3DDesktop&hl=en), re-upload the full ZIP with its references. Disable the old copy if a new one appears.
 
-**If Gemini can't start subagents in Chat**, open a new chat, choose **Task**, select `animals-en` again and send the same request. To verify delegation, look for a separate task for each animal in the activity log and check that each one reported back.
+**If Gemini can't start subagents in Chat and Task is available**, open a new chat, choose **Task**, select `animals-en` again and send the same request. To verify delegation, look for a separate task for each animal in the activity log and check that each one reported back.
 
 ### Try in a fresh chat
 

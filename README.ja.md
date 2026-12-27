@@ -28,7 +28,7 @@ npx skills add tetradice/animals --skill animals-en -g -a claude-code -a codex -
 
 ## ブラウザーで使う
 
-サービスと言語に合う ZIP を1つ選び、展開せずに登録します。初回リリースの公開後にダウンロードできます。
+サービスと言語に合う ZIP を1つ選び、展開せずに登録します。
 
 | サービス | 日本語版 | 英語版 |
 | --- | --- | --- |

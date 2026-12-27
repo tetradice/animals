@@ -28,7 +28,7 @@ Omit the `-a` flag and name for each tool you do not use. You can also [install 
 
 ## Use in a browser
 
-Choose one ZIP and upload it without extracting it. Downloads become available with the first release.
+Choose one ZIP and upload it without extracting it.
 
 | Service | English | Japanese |
 | --- | --- | --- |

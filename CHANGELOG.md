@@ -2,6 +2,20 @@
 
 [English skill history](animals-en/CHANGELOG.md) · [日本語版の変更履歴](animals-ja/CHANGELOG.md)
 
+## 0.2.1
+
+### English
+
+- Corrected the Gemini instructions for reading animal definitions and documented the requirements for Task mode.
+- Clarified when meeting logs and HTML reports are available and corrected the formatting of sample progress reports.
+- Documented the `-p` flag for project-only updates and absolute paths for manual installation.
+
+### 日本語
+
+- Gemini 版で動物の定義を読み取る順序の説明を修正し、Task の利用条件を追記しました。
+- 会議ログと HTML レポートの案内を利用環境に合わせ、課題解決の報告例を書式に合わせました。
+- プロジェクトだけを更新する `-p` オプションと、手動インストールで使う絶対パスを明記しました。
+
 ## 0.2.0
 
 ### English

@@ -53,12 +53,12 @@ def render_skill(text, ja, personas):
     text = section(text, "| スコープ |" if ja else "| Scope |", "- 動物の定義ファイル名" if ja else "- Name files",
                    "チャットで提供された定義、同梱の標準定義の順に使う。\n\n" if ja else
                    "Use definitions provided in this chat first, then bundled defaults.\n\n")
-    text = text.replace("表の上（プロジェクト ＞ ユーザー ＞ 標準）", "優先順位の高い")
+    text = text.replace("表の上（プロジェクト ＞ ユーザー ＞ 標準）", "優先順位の高いスコープ")
     text = text.replace("project > user > standard", "chat > standard")
     text = section(text, "- Node.js が使える場合" if ja else "- When available, run `node",
                    "冒頭の `---`" if ja else "Read only the opening",
                    "- 各スコープの定義をファイル名順に調べる（COMMON.md を除く）。" if ja else
-                   "- Check each scope in filename order. ")
+                   "- Check each scope. ")
     # フォルダーを列挙できない環境でも定義を個別にたどれるようにする。
     links = " ".join(f"[{name}](personas/{name}.md)" for name in ["COMMON", *personas])
     heading = "### 有効な一覧の取得" if ja else "### Get the effective list"

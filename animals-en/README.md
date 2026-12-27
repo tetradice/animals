@@ -18,7 +18,7 @@ Follow the [Web installation, updates and checks](WEB.md) guide to install the Z
 | --- | --- | --- |
 | Claude (regular chat) | `/animals-en` | Cowork uses the same ZIP. |
 | ChatGPT | `@animals-en` | You can also search by name via **+**. |
-| Gemini | `@animals-en` or `/animals-en` | The shortcut varies by interface. We recommend Task for delegation. |
+| Gemini | `@animals-en` or `/animals-en` | The shortcut varies by interface. Use Task for delegation if available. |
 
 ### On your computer
 
@@ -53,9 +53,11 @@ You can also omit the skill name in the message immediately after the menu.
 
 For example, two animals reviewing a film festival app's button and confirmation message might report back like this.
 
-> 🐱 Cat: If I tap "Register", do I get a seat too? I'll check whether someone opening the app for the first time could tell from the button alone.
+> **🐱 Cat**\
+> If I tap "Register", do I get a seat too? I'll check whether someone opening the app for the first time could tell from the button alone.
 >
-> 🦚 Peacock: "Process complete" feels a little cold, and it sounds as if I've booked a ticket. I like "Added to your schedule" because it puts my choice front and center.
+> **🦚 Peacock**\
+> "Process complete" feels a little cold, and it sounds as if I've booked a ticket. I like "Added to your schedule" because it puts my choice front and center.
 
 **Meeting mode** brings out each animal's perspective. Two animals might agree that registration should be optional. One wants to make first use easier, while the other worries about maintaining accounts. They will have different questions to investigate next.
 
@@ -100,7 +102,7 @@ cmd /c mklink /J "%USERPROFILE%\.claude\skills\animals-en" "<clone-path>\animals
 cmd /c mklink /J "%USERPROFILE%\.gemini\config\skills\animals-en" "<clone-path>\animals-en"
 ```
 
-macOS / Linux:
+On macOS and Linux, replace `<clone-path>` with the absolute path to the repository, such as `/Users/me/animals`.
 
 ```sh
 mkdir -p ~/.agents/skills ~/.claude/skills ~/.gemini/config/skills
@@ -147,7 +149,7 @@ Meetings work with the main agent relaying messages. To let participants talk di
 
 ## Updates
 
-For a global installation with `npx skills`, check for updates with `npx skills check -g` and update with `npx skills update animals-en -g`. For a project installation, run both commands in that project without `-g`.
+For a global installation with `npx skills`, check for updates with `npx skills check -g` and update with `npx skills update animals-en -g`. To target only the current project, run `npx skills check -p` and `npx skills update animals-en -p` in its directory. Omitting the scope can also include global skills.
 
 For a manual installation, run `git pull` in the clone, or replace the `animals-en` folder if installed by copying. Custom animals and meeting logs live outside the skill and survive updates. The skill ignores legacy `category` values, so animals previously marked `sub` are eligible for automatic selection. If a definition lacks `work` or `meeting`, the agent uses its summary or other available guidance.
 

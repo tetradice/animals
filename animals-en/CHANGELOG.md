@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, however, persona file formats, storage locations, and other behavior may change incompatibly. Such changes will be recorded here.
 
+## 0.2.1
+
+- Corrected the Gemini instructions for reading animal definitions and documented the requirements for Task mode.
+- Clarified when meeting logs and HTML reports are available and corrected the formatting of sample progress reports.
+- Documented the `-p` flag for project-only updates and absolute paths for manual installation.
+
 ## 0.2.0
 
 - Menus, meeting reports, and other messages now use “animal”. Say “Clear my selection” to stop speaking with the selected animal.

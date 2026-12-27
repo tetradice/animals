@@ -94,6 +94,20 @@ class GeminiArchiveTest(unittest.TestCase):
             self.assertNotIn(b"HTML", header)
             self.assertIn(b"Task", entries["references/web.md"])
 
+    def test_gemini_instructions(self):
+        """Gemini 用の定義の優先順位、ファイル順、会議の案内を両言語で確認する。"""
+        for skill in ("animals-ja", "animals-en"):
+            with self.subTest(skill=skill):
+                entries = self.package(skill)
+                instructions = entries["SKILL.md"].decode()
+                cooperation = entries["references/cooperation.md"].decode()
+                if skill == "animals-ja":
+                    self.assertIn("優先順位の高いスコープの定義", instructions)
+                    self.assertIn("Gemini では HTML を生成できない", cooperation)
+                else:
+                    self.assertEqual(instructions.count("in filename order"), 1)
+                    self.assertIn("Gemini cannot generate HTML", cooperation)
+
     def test_invalid_archives(self):
         """検査に渡す一覧も改変し、生成時との単純なバイト比較だけでは通さない。"""
         entries = self.package("animals-ja")
